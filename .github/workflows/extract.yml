@@ -1,4 +1,3 @@
-
 name: Extract ZIP
 
 on:
@@ -15,16 +14,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Find and extract ZIP
         run: |
+          ZIP_FILE=$(find . -type f -iname "*.zip" -not -path "./.git/*" | head -n 1)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No ZIP file found in repository"
+            exit 1
+          fi
+
+          echo "Found ZIP: $ZIP_FILE"
           mkdir -p extracted
-          unzip -o OpenMind.zip -d extracted
-          rm OpenMind.zip
+          unzip -o "$ZIP_FILE" -d extracted
+
+          rm "$ZIP_FILE"
 
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract project ZIP" || echo "Nothing to commit"
+          git commit -m "Extract ZIP files" || echo "Nothing to commit"
           git push
