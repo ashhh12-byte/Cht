@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101014"><meta name="description" content="OpenMind AI — a private, self-hostable conversational assistant.">
+  <title>OpenMind AI</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation sidebar">
+      <div class="brand-row"><div class="brand-mark">O</div><div><div class="brand-name">openmind</div><div class="brand-sub">PRIVATE AI SPACE</div></div><button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close sidebar">×</button></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="history-heading">YOUR CONVERSATIONS <button class="tiny-action" id="clearHistory" title="Delete all conversations">Clear</button></div>
+      <nav class="history-list" id="historyList"></nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Private workspace</span><button class="settings-shortcut" id="openSettings" aria-label="Settings">⚙</button></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main-area">
+      <header class="topbar"><button class="icon-btn menu-btn" id="openSidebar" aria-label="Open sidebar">☰</button><div class="top-model"><span class="live-dot"></span><span id="modelLabel">OpenMind Assistant</span><span class="model-caret">·</span><span class="model-state">PRIVATE</span></div><button class="icon-btn top-settings" id="openSettingsTop" aria-label="Settings">⚙</button></header>
+      <section class="chat-scroll" id="chatScroll"><div class="chat-content" id="chatContent">
+        <div class="welcome" id="welcome"><div class="welcome-orb"><span>✳</span></div><div class="eyebrow">A CLEARER SPACE TO THINK</div><h1>What’s on your<br><em>mind today?</em></h1><p class="welcome-copy">A thoughtful assistant for ideas, questions, code, and everything in between.</p>
+          <div class="suggestions"><button class="suggestion" data-prompt="Help me understand a complex topic from first principles."><span class="suggestion-icon">◈</span><span><b>Learn something deeply</b><small>Break down a difficult idea</small></span><span class="suggestion-arrow">↗</span></button><button class="suggestion" data-prompt="Help me plan and build a practical software project."><span class="suggestion-icon">⌘</span><span><b>Build something useful</b><small>Turn an idea into a plan</small></span><span class="suggestion-arrow">↗</span></button><button class="suggestion" data-prompt="Challenge my thinking and help me explore a new perspective."><span class="suggestion-icon">✧</span><span><b>Explore an idea</b><small>Think through possibilities</small></span><span class="suggestion-arrow">↗</span></button></div>
+        </div><div class="messages" id="messages"></div>
+      </div></section>
+      <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="promptInput" rows="1" placeholder="Ask anything…" aria-label="Message OpenMind AI" maxlength="30000"></textarea><div class="composer-tools"><div class="composer-hint"><span class="keycap">↵</span> to send <span class="hint-divider">·</span> <span>Shift + ↵ for new line</span></div><div class="send-actions"><button class="stop-btn" type="button" id="stopBtn" hidden>■ Stop</button><button class="send-btn" type="submit" id="sendBtn" aria-label="Send message"><span>↑</span></button></div></div></form><div class="disclaimer">OpenMind can make mistakes. Verify important information. Your chats stay in this browser unless your backend stores them.</div></footer>
+    </main>
+  </div>
+  <dialog id="settingsDialog" class="settings-dialog"><form method="dialog"><div class="dialog-head"><div><div class="eyebrow">PREFERENCES</div><h2>Connection settings</h2></div><button class="icon-btn" aria-label="Close">×</button></div></form><div class="settings-body"><label>Backend URL<input id="backendUrl" type="url" placeholder="http://localhost:8787"></label><label>App API key <span class="optional">optional</span><input id="appKey" type="password" autocomplete="off" placeholder="Only if backend authentication is enabled"></label><div class="settings-note">Model credentials and model selection belong on the backend, never in this browser. Use the backend administrator endpoint or environment file to configure them.</div><div class="connection-row"><span id="connectionStatus">Not checked</span><button class="secondary-btn" id="testConnection" type="button">Test connection</button></div><button class="primary-btn" id="saveSettings" type="button">Save settings</button><div class="privacy-note">Chat history is saved in this browser’s local storage. Clearing browser data removes it. No analytics are included.</div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body></html>
